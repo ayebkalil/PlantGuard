@@ -72,3 +72,9 @@ See [the 18-criterion grading guide](reports/RUBRIC.md) and [benchmark metrics](
 ## Additional vision tools
 
 See the [Kaggle training and model registry guide](kaggle/README.md) for plant disease detection, pest detection, maize-field weed segmentation, and fruit freshness.
+
+The [serving model report](reports/serving-models.json) lists the four selected checkpoint versions and their evaluation results. After configuring the authorized DVC remote, restore the disease pipeline outputs and the three ONNX registries with:
+
+```sh
+uv run --locked dvc pull train vision-models/pests.dvc vision-models/weeds.dvc vision-models/fruit.dvc
+```

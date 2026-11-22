@@ -38,4 +38,6 @@ IP102 is available for academic use. The fruit Kaggle dataset’s metadata lists
 
 ## Measured results
 
-The [versioned benchmark reports](../reports/vision) record the selected run, held-out metrics, exact split digest and MLflow run IDs. The current pest checkpoint is an early YOLOv8n baseline. Its low held-out mAP limits field use. Scores in each report apply to that task and its listed sample size.
+The [serving model report](../reports/serving-models.json) records the active versions, held-out metrics, split digests, and MLflow run IDs. The selected pest detector is YOLO11s, trained on 12,901 IP102 images with the original 1,000-image validation and test sets. The selected weed model is the U-Net32 experiment with paired rotations and cosine learning-rate decay. Fruit quality uses the newer EfficientNet-B0 checkpoint selected on validation macro F1.
+
+The [original benchmark reports](../reports/vision) preserve the earlier comparisons. The [experiment branches](https://github.com/ayebkalil/PlantGuard/branches) record the training recipes.

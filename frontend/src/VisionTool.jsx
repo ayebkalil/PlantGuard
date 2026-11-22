@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PhotoPicker } from './FeaturePage';
+import { API_URL, submitPhoto } from './analysis-api';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 const percent = (value) => (value * 100).toFixed(1) + '%';
 const TASKS = {
   pests: { subject: 'an insect photo', action: 'Detect pests' },
@@ -45,7 +45,8 @@ export default function VisionTool({ tool }) {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const endpoint = API + '/vision/' + tool.id;
+  const path = '/vision/' + tool.id;
+  const endpoint = API_URL + path;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -90,15 +91,11 @@ export default function VisionTool({ tool }) {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
-    const form = new FormData();
-    form.append('file', file);
     setBusy(true);
     setError('');
     setResult(null);
     try {
-      const response = await fetch(endpoint + '/predict', { method: 'POST', body: form, signal: controller.signal });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.detail || 'Analysis unavailable.');
+      const payload = await submitPhoto(path + '/predict', file, controller.signal);
       setResult(payload);
     } catch (err) {
       if (err.name !== 'AbortError') setError(err.message);

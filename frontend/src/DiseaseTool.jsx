@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PhotoPicker } from './FeaturePage';
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+import { submitPhoto } from './analysis-api';
 function Icon({ name, size = 20 }) {
   const props = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
   if (name === 'arrow') return <svg {...props}><path d="M4 12h15m-6-6 6 6-6 6" /></svg>;
@@ -30,12 +30,9 @@ export default function DiseaseTool() {
   async function predictFile(file) {
     abortRef.current?.abort();
     const controller = new AbortController(); abortRef.current = controller;
-    const formData = new FormData(); formData.append('file', file);
     setLoading(true); setResult(null); setError(''); setStatus('Analyzing your leaf…');
     try {
-      const response = await fetch(`${API_URL}/predict`, { method: 'POST', body: formData, signal: controller.signal });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.detail || 'The analysis could not be completed.');
+      const payload = await submitPhoto('/predict', file, controller.signal);
       setResult(payload); setStatus('');
     } catch (err) { if (err.name !== 'AbortError') { setError(err.message || 'The analysis could not be completed. Please try again.'); setStatus(''); } }
     finally { if (abortRef.current === controller) setLoading(false); }

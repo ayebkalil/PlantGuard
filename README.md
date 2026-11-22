@@ -52,7 +52,9 @@ docker compose up --build -d
 
 Open [PlantGuard](http://127.0.0.1:3000). The frontend proxies requests to FastAPI on the Compose network. `/api/health` confirms the process is running, and `/api/ready` confirms a checkpoint loaded. The API accepts bounded JPEG, PNG and BMP uploads at `/api/predict` and batches at `/api/predict/batch`.
 
-For frontend development, run `uv run --locked uvicorn backend.app.main:app --reload` and `npm run dev --prefix frontend` in separate terminals. Copy `.env.example` to `.env` for Compose overrides. The serving container runs as a non-root user with a read-only root and model mount. The upload code decodes images in memory, applies byte and pixel limits and logs aggregate telemetry without filenames or image data.
+For frontend development, run `uv run --locked uvicorn backend.app.main:app --reload` and `npm run dev --prefix frontend` in separate terminals. Leave both terminals running. Open [the local app](http://127.0.0.1:5173/) and use [the readiness check](http://127.0.0.1:5173/api/ready) to confirm the backend can load the disease model. Vite forwards browser requests under `/api` to the backend on port 8000.
+
+Copy `.env.example` to `.env` for Compose overrides. The serving container runs as a non-root user with a read-only root and model mount. The upload code decodes images in memory, applies byte and pixel limits and logs aggregate telemetry without filenames or image data.
 
 ## Monitoring and delivery
 

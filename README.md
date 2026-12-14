@@ -80,3 +80,7 @@ The [serving model report](reports/serving-models.json) lists the four selected 
 ```sh
 uv run --locked dvc pull train vision-models/pests.dvc vision-models/weeds.dvc vision-models/fruit.dvc
 ```
+
+## Copyright and permissions
+
+Copyright © 2026 Khalil Ayeb. All rights reserved for my original contributions. [Request written permission](https://github.com/ayebkalil/PlantGuard/issues/new) before reusing my work unless an existing license or applicable law permits it. See the [copyright notice](LICENSE).
